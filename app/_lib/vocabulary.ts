@@ -1,11 +1,15 @@
 export type Word = [string, string];
 
-function normalize(text: string) {
+export function normalize(text: string) {
   return text.trim().toLowerCase().replaceAll("’", "'");
 }
 
+export function headword(line: string) {
+  return line.split(/\s+[—–-]\s+|[:|]/)[0].trim();
+}
+
 export function vocabularyProgress(bank: Word[], notes: string[]) {
-  const logged = new Set(notes.map(line => normalize(line.split(/\s+[—–-]\s+|[:|]/)[0])));
+  const logged = new Set(notes.map(line => normalize(headword(line))));
   const remaining = bank.filter(([word]) => !logged.has(normalize(word)));
   return { remaining, count: bank.length - remaining.length };
 }

@@ -18,5 +18,5 @@ export function useVocabulary() {
   }, []);
   const notes = history?.flatMap(session => session.words) ?? [];
   const { count, remaining } = vocabularyProgress(bank, notes);
-  return { count, total: bank.length, pool: remaining.length ? remaining : bank };
+  return { bank, history, count, total: bank.length, pool: remaining.length ? remaining : bank };
 }

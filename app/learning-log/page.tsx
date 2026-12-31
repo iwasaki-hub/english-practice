@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { saveSession, syncSessions, useSessions } from "../_lib/sessions";
 
 import type { Session } from "../_lib/session-model";
@@ -57,7 +58,10 @@ export default function LearningLog() {
 
   return (
     <main className="mx-auto w-[92%] max-w-3xl py-8 wide:py-16">
-      <h1 className="mb-4 font-serif text-4xl font-bold">Learning Log</h1>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-serif text-4xl font-bold">Learning Log</h1>
+        <Link className="font-semibold text-brand underline" href="/progress">View daily progress</Link>
+      </div>
       <p>Say “Let’s wrap up” and paste the JSON summary from the chat here. If needed, ask Katie to print the summary as JSON in the chat.</p>
       <p className="my-3 text-sm">Saving publishes this summary and its date to <a className="underline" href="https://github.com/iwasaki-hub/english-practice/blob/main/learning-log/sessions.json">public GitHub history</a>. Anyone can read it. Remove personal details first. A copy stays in this browser.</p>
       <textarea aria-label="Session summary" rows={5} value={text} onChange={e => setText(e.target.value)}

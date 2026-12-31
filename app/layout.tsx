@@ -10,9 +10,9 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      <body className="flex min-h-dvh flex-col">
         <Header />
-        <div className="flex lg:min-h-[calc(100dvh-108px)]">
+        <div className="flex flex-1">
           <Sidebar />
           <div className="min-w-0 flex-1">{children}</div>
         </div>
