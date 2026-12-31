@@ -59,14 +59,14 @@ export default function LearningLog() {
   return (
     <main className="mx-auto w-[92%] max-w-3xl py-8 wide:py-16">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-serif text-4xl font-bold">Learning Log</h1>
+        <h1 className="font-serif text-3xl wide:text-4xl font-bold">Learning Log</h1>
         <Link className="font-semibold text-brand underline" href="/progress">View daily progress</Link>
       </div>
       <p>Say “Let’s wrap up” and paste the JSON summary from the chat here. If needed, ask Katie to print the summary as JSON in the chat.</p>
       <p className="my-3 text-sm">Saving publishes this summary and its date to <a className="underline" href="https://github.com/iwasaki-hub/english-practice/blob/main/learning-log/sessions.json">public GitHub history</a>. Anyone can read it. Remove personal details first. A copy stays in this browser.</p>
       <textarea aria-label="Session summary" rows={5} value={text} onChange={e => setText(e.target.value)}
-        placeholder="Paste your JSON summary here" className="w-full rounded-2xl border border-[#dde4d9] bg-white p-4 font-mono text-sm" />
-      <button className="my-3 rounded-full bg-brand px-6 py-3 text-white hover:bg-[#144c3a] disabled:opacity-50"
+        placeholder="Paste your JSON summary here" className="w-full rounded-2xl border border-[#dde4d9] bg-white p-4 font-mono text-base wide:text-sm" />
+      <button className="my-3 w-full rounded-full sm:w-auto bg-brand px-6 py-3 text-white hover:bg-[#144c3a] disabled:opacity-50"
         disabled={busy || !history || !text.trim()} onClick={save}>Save &amp; publish to GitHub</button>
       <p role="status">{history ? message : "Unable to read local records. Saving is disabled to protect existing data."}</p>
       {history?.map((session, i) => (

@@ -38,7 +38,7 @@ export function StudyMenu({ onSelect }: { onSelect?: () => void }) {
 
   return (
     <nav aria-label="Study menu" className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 divide-y divide-[#dde4d9] overflow-y-auto lg:min-h-auto lg:overflow-visible">
+      <div className="min-h-0 flex-1 divide-y divide-[#dde4d9] overflow-y-auto overscroll-contain lg:min-h-auto lg:overflow-visible">
         <Section title="Situations" icon={<MessagesSquare size={19} />} expanded>
           <ul className="space-y-1 py-1">
             {situations.map(name => {
@@ -94,19 +94,19 @@ export function Drawer() {
 
   return (
     <>
-      <button className="rounded-full p-2 lg:hidden" aria-label="Open menu"
+      <button className="size-11 rounded-full lg:hidden" aria-label="Open menu"
         aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}>
         <Menu size={22} />
       </button>
       <dialog
         ref={drawer}
         aria-label="Menu"
-        className="fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-72 max-w-[90vw] bg-[#fcfbf6] flex-col px-4 pt-6 text-inherit open:flex backdrop:bg-[#1235]"
+        className="fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-72 max-w-[90vw] bg-[#fcfbf6] flex-col px-4 pt-[max(12px,env(safe-area-inset-top))] pb-[env(safe-area-inset-bottom)] text-inherit open:flex backdrop:bg-[#1235]"
         onClick={event => {
           if (event.clientX > event.currentTarget.getBoundingClientRect().right) close();
         }}
       >
-        <button className="mb-5 ml-auto rounded-full p-2" aria-label="Close menu" onClick={close}>
+        <button className="mb-2 ml-auto size-11 shrink-0 rounded-full" aria-label="Close menu" onClick={close}>
           <X size={22} />
         </button>
         <StudyMenu onSelect={close} />

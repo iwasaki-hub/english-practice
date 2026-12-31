@@ -22,3 +22,33 @@
     @apply size-12 rounded-full border border-[#dde4d9] bg-white text-2xl font-normal hover:bg-[#d6e7d2];
   }
 }
+
+@layer base {
+  body {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  :where(button, a, summary) {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .practice-sheet {
+    @apply fixed inset-x-0 bottom-0 top-auto mx-auto max-h-[92dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-3xl bg-white p-5 text-inherit backdrop:bg-[#1235] sm:inset-0 sm:m-auto sm:rounded-3xl sm:p-6;
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
+  }
+
+  .practice-sheet :is(button, a) {
+    @apply min-h-11;
+  }
+
+  .practice-sheet a {
+    @apply inline-flex items-center;
+  }
+}

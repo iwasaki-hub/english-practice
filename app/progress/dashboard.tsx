@@ -40,7 +40,7 @@ function Trend({ days, total, today }: { days: Day[]; total: number; today: stri
         <div className="flex rounded-full bg-[#f2f5ee] p-1">
           {[7, 30].map(n => (
             <button key={n} aria-pressed={length === n}
-              className="rounded-full px-3 py-1 text-xs aria-pressed:bg-brand aria-pressed:text-white"
+              className="min-h-11 rounded-full px-4 text-sm aria-pressed:bg-brand aria-pressed:text-white"
               onClick={() => { move(0); setLength(n); }}>
               {n} days
             </button>
@@ -60,27 +60,27 @@ function Trend({ days, total, today }: { days: Day[]; total: number; today: stri
           <polygon points={x(0) + ",95 " + points + " " + x(length - 1) + ",95"} fill="#e4efdf" />
           <polyline points={points} fill="none" stroke="#20684e" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
         </svg>
-        <div className="absolute inset-0 flex">
+        <div className="absolute inset-0 rounded-sm focus-within:ring-2 focus-within:ring-brand">
           {series.map((item, i) => (
-            <button key={item.date} className="relative min-w-0 flex-1 hover:bg-brand/5"
-              aria-label={dateLabel(item.date, true) + ", " + percent(item.covered, total)}
-              aria-pressed={i === active} onFocus={() => setSelected(i)} onClick={() => setSelected(i)}
-              onPointerEnter={() => setSelected(i)}>
-              <span style={{ top: y(item.covered) + "%" }}
-                className={"absolute left-1/2 -translate-1/2 rounded-full " + (i === active
-                  ? "size-3 bg-brand ring-4 ring-[#b6d7be]"
-                  : length === 7 ? "size-2 border-2 border-brand bg-white" : "size-1 bg-brand")} />
-            </button>
+            <span key={item.date} style={{ top: y(item.covered) + "%", left: x(i) + "%" }}
+              className={"absolute -translate-1/2 rounded-full " + (i === active
+                ? "size-3 bg-brand ring-4 ring-[#b6d7be]"
+                : length === 7 ? "size-2 border-2 border-brand bg-white" : "size-1 bg-brand")} />
           ))}
+          <input type="range" min={0} max={length - 1} value={active}
+            aria-label="Choose a day on the chart"
+            aria-valuetext={dateLabel(day.date, true) + ", " + percent(day.covered, total)}
+            className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+            onChange={event => setSelected(event.target.valueAsNumber)} />
         </div>
       </div>
       <div className="mt-2 flex items-center justify-between text-xs">
-        <button className="rounded-full p-2 disabled:opacity-30" aria-label="Earlier days"
+        <button className="size-11 rounded-full disabled:opacity-30" aria-label="Earlier days"
           disabled={!days.length || series[0].date <= days[0].date} onClick={() => move(offset + length)}>
           <ChevronLeft size={17} />
         </button>
         {dateLabel(series[0].date)} – {dateLabel(end, true)}
-        <button className="rounded-full p-2 disabled:opacity-30" aria-label="Later days"
+        <button className="size-11 rounded-full disabled:opacity-30" aria-label="Later days"
           disabled={!offset} onClick={() => move(offset - length)}>
           <ChevronRight size={17} />
         </button>
@@ -144,16 +144,16 @@ export default function Dashboard() {
       {offline && <p role="status" className="mb-4 text-sm">GitHub is unavailable. Showing saved data.</p>}
       {total ? (
         <div className="grid gap-5 wide:grid-cols-[minmax(220px,29%)_1fr]">
-          <section className="flex flex-col items-center justify-center gap-3 rounded-3xl bg-[#e4efdf] p-6">
-            <h2 className="font-bold">Oxford 3000</h2>
-            <div className="relative grid size-40 place-items-center">
+          <section className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 rounded-3xl bg-[#e4efdf] p-4 wide:flex wide:flex-col wide:justify-center wide:gap-3 wide:p-5">
+            <h2 className="col-start-2 font-bold">Oxford 3000</h2>
+            <div className="relative col-start-1 row-span-3 row-start-1 grid size-24 place-items-center sm:size-32 wide:size-40">
               <svg viewBox="0 0 120 120" className="absolute size-full -rotate-90" aria-hidden="true">
                 <circle cx="60" cy="60" r="53" fill="none" stroke="#fff" strokeWidth="10" />
                 <circle cx="60" cy="60" r="53" fill="none" stroke="#20684e" strokeWidth="10" pathLength="100" strokeDasharray={100 * count / total + " 100"} />
               </svg>
-              <strong className="text-3xl tracking-tight">{percent(count, total)}</strong>
+              <strong className="text-lg tracking-tight sm:text-2xl wide:text-3xl">{percent(count, total)}</strong>
             </div>
-            <p><b>{count.toLocaleString("en-US")}</b> / {total.toLocaleString("en-US")} words logged</p>
+            <p className="text-sm wide:text-base"><b>{count.toLocaleString("en-US")}</b> / {total.toLocaleString("en-US")} words logged</p>
             <p className="text-sm">{(total - count).toLocaleString("en-US")} remaining</p>
           </section>
           <Trend days={days} today={today} total={total} />

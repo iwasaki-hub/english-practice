@@ -74,7 +74,7 @@ export default function VoicePractice({ phrase, lesson }: { phrase: Phrase; less
   return (
     <>
       <button
-        className="mx-auto mt-6 rounded-full px-4 py-3 text-sm text-brand"
+        className="mx-auto mt-4 min-h-12 w-full max-w-sm rounded-full border border-brand px-3 py-3 text-sm text-brand wide:mt-6 wide:w-auto wide:border-transparent"
         aria-haspopup="dialog"
         onClick={() => {
           setStatus("");
@@ -87,15 +87,15 @@ export default function VoicePractice({ phrase, lesson }: { phrase: Phrase; less
       <dialog
         ref={dialog}
         aria-labelledby="voice-title"
-        className="m-auto w-[92%] max-w-lg rounded-3xl p-6 text-inherit backdrop:bg-[#1235]"
+        className="practice-sheet sm:max-w-lg"
       >
-        <button className="float-right p-1" aria-label="Close" onClick={() => dialog.current?.close()}>
+        <button className="float-right -mt-2 -mr-2 size-11 rounded-full" aria-label="Close" onClick={() => dialog.current?.close()}>
           <X />
         </button>
-        <h2 id="voice-title" className="text-xl font-bold">Practice with ChatGPT Voice</h2>
+        <h2 id="voice-title" className="text-lg font-bold sm:text-xl">Practice with ChatGPT Voice</h2>
         <p className="my-4 text-sm">
-          {lesson && "The category link alone does not include your word list. "}
-          Copy the full prompt to include your practice phrase, vocabulary and any selected notes. Select Voice in the same chat.
+          {lesson && "The link alone skips vocabulary. "}
+          Paste the prompt into ChatGPT and select Voice. The full prompt includes your phrase, vocabulary and selected notes.
         </p>
         {total > 0 && (
           <div className="mb-4 rounded-xl bg-[#fcfbf6] p-3 text-sm">
@@ -136,20 +136,20 @@ export default function VoicePractice({ phrase, lesson }: { phrase: Phrase; less
         <textarea
           ref={input}
           aria-label="Practice prompt"
-          className="w-full rounded-xl bg-[#e4efdf] p-3 text-sm"
+          className="block h-32 w-full rounded-xl bg-[#e4efdf] p-3 text-base sm:h-44 sm:text-sm"
           rows={8}
           readOnly
           value={prompt}
         />
-        <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
-          <button className="rounded-full bg-brand px-5 py-3 text-white hover:bg-[#144c3a]" onClick={() => copy(prompt)}>
+        <div className="sticky bottom-0 mt-3 flex flex-wrap items-center justify-between gap-2 bg-white py-2 text-sm">
+          <button className="rounded-full bg-brand px-3 sm:px-5 py-3 text-white hover:bg-[#144c3a]" onClick={() => copy(prompt)}>
             Copy prompt
           </button>
           <a className="flex items-center gap-2 font-semibold text-brand underline" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
             Open ChatGPT <ExternalLink size={16} />
           </a>
         </div>
-        <p className="mt-3 text-sm" role="status">{status}</p>
+        <p className="text-sm" role="status">{status}</p>
       </dialog>
     </>
   );
