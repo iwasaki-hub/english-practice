@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, ChartNoAxesCombined, NotebookPen, SpellCheck, Coffee, Plane, Sunrise, Utensils, ChevronDown, Menu, MessagesSquare, X } from "lucide-react";
+import { Activity, BookOpen, ChartNoAxesCombined, NotebookPen, SpellCheck, Coffee, Plane, Sunrise, Utensils, ChevronDown, Menu, MessagesSquare, X } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 import { situationPath, situations } from "../_lib/phrases";
@@ -10,6 +10,7 @@ const resources = [
   { slug: "learning-log", title: "Learning Log", icon: NotebookPen },
   { slug: "new-words", title: "New Words", icon: BookOpen },
   { slug: "common-mistakes", title: "Common Mistakes", icon: SpellCheck },
+  { slug: "connection", title: "Connection Status", icon: Activity },
 ];
 
 const icons = { Everyday: Coffee, Airport: Plane, Restaurant: Utensils, Morning: Sunrise };
