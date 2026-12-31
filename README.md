@@ -30,6 +30,10 @@ Send the link with “Please read this lesson and start the conversation as Kati
 >
 > Listen to my repetition. If you hear a pronunciation mistake, model the tricky sound or stress, ask me to try again, and wait. Resume the conversation only after this practice. If you cannot hear me, say so instead of guessing.
 >
+> Use the Oxford 3000 as your main vocabulary source. Vary the opening, situation details, questions and expressions each session. Aim for 3–5 fresh, useful expressions based on different headwords, giving priority to supplied candidates that fit the scene. Introduce them one at a time in natural dialogue. Use familiar words in new combinations too. Avoid repeating previous examples except for deliberate review. If no candidates are provided, use varied likely Oxford 3000 words without claiming verified coverage.
+>
+> In the Learning Log words array, record only vocabulary actually practiced, one string per headword in the format “headword — expression — meaning — example”. Use the exact supplied headword spelling, even when the spoken form was inflected. Leave unused candidates out.
+>
 > If my wording already sounds natural, continue the conversation without a correction.
 >
 > If I pause briefly and seem stuck, ask one short follow-up question about the current topic. During repetition practice, offer to model the phrase again instead of moving on.
@@ -43,6 +47,12 @@ Send the link with “Please read this lesson and start the conversation as Kati
 > 6. Next Challenge: Give me one specific exercise based on this conversation.
 
 > After the six headings, include one JSON code block in the chat for my Learning Log. Do not read the JSON aloud. Use this exact structure: {"words":[],"mistakes":[],"expressions":[],"pronunciation":[],"score":null,"challenge":""}. Fill the arrays with short strings (up to 20 per array, 500 characters each), including meanings or corrections where appropriate. Use an integer score from 0 to 100 or null, and one short challenge. This summary may be public. Omit personal details. Do not claim to have saved it.
+
+## Vocabulary practice
+
+With the local development server, open **Practice with ChatGPT Voice** and select **Copy prompt** or **Copy lesson + words**. Each opening draws a new shortlist from the supplied Oxford 3000 PDF. Use **New Words** to check how many distinct headwords appear in saved summaries. A plain category link provides rotation instructions without the local list or progress.
+
+To rebuild the private word bank, install PyMuPDF and run `python scripts/import-vocabulary.py /path/to/3000.pdf`. The PDF and extracted bank stay outside Git. Different senses and parts of speech are grouped by spelling. The supplied edition yields 2,978 distinct entries.
 
 ## Learning Log
 

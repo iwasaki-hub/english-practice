@@ -4,6 +4,8 @@ import { AudioLines, ExternalLink, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { reviewPrompt, useSessions } from "../_lib/sessions";
 import type { Phrase } from "../_lib/phrases";
+import { useVocabulary } from "../_lib/use-vocabulary";
+import { pickWords } from "../_lib/vocabulary";
 
 export default function VoicePractice({ phrase, lesson }: { phrase: Phrase; lesson?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -11,10 +13,13 @@ export default function VoicePractice({ phrase, lesson }: { phrase: Phrase; less
   const [status, setStatus] = useState("");
   const history = useSessions();
   const [includeNotes, setIncludeNotes] = useState(false);
+  const { count, total, pool } = useVocabulary();
+  const [words, setWords] = useState<string[]>([]);
+  const targets = words.length ? "Candidate headwords for this session: " + words.join(", ") : "";
   const link = "https://raw.githubusercontent.com/iwasaki-hub/english-practice/main/prompts/" + phrase.situation.toLowerCase() + ".md";
   const instructions = lesson ? [
     lesson,
-    "Give me a natural chance to say “" + phrase.text + "” (" + phrase.hint + ").",
+    "The practice phrase is “" + phrase.text + "”. Offer a fresh way to express the same idea in context.",
   ] : [
     "https://github.com/iwasaki-hub/english-practice",
     "You’re Katie, a cheerful 25-year-old woman from the United States. We’re friends who often go to cafés together. Use English only, including corrections, pronunciation coaching, explanations, and follow-up questions. Even if I speak Japanese, reply in English. If I seem confused, use simpler English and give an example. Speak in casual American English at a slightly slower pace than typical everyday conversation. Keep your rhythm and intonation natural and your feedback warm and friendly.",
@@ -23,7 +28,9 @@ export default function VoicePractice({ phrase, lesson }: { phrase: Phrase; less
     "Keep the conversation at CEFR B1–B2. After I choose, take a realistic role for the situation, such as an airline agent or restaurant server. Stay in character except when coaching me.",
     "If I can’t find the words, suggest two or three short English sentences I could say, then wait for me to choose or adapt one.",
     "Work my previous corrections naturally into the conversation. Occasionally revisit older New Words and Common Mistakes when relevant. Use only available notes, and never invent a learning history.",
-    "If I choose " + phrase.situation + ", give me a natural chance to say “" + phrase.text + "” (" + phrase.hint + "). Otherwise, use a phrase that fits my chosen category.",
+    "Use the Oxford 3000 as your main vocabulary source. Vary the opening, situation details, questions and expressions each session. Aim for 3–5 fresh, useful expressions based on different headwords, giving priority to supplied candidates that fit the scene. Introduce them one at a time in natural dialogue. Use familiar words in new combinations too. Avoid repeating previous examples except for deliberate review. If no candidates are provided, use varied likely Oxford 3000 words without claiming verified coverage.",
+    "In the Learning Log words array, record only vocabulary actually practiced, one string per headword in the format “headword — expression — meaning — example”. Use the exact supplied headword spelling, even when the spoken form was inflected. Leave unused candidates out.",
+    "If I choose " + phrase.situation + ", vary how we express “" + phrase.text + "”.",
     "If my wording is incorrect or could sound more natural, give me one improved version before responding to what I said. Briefly explain the change, then ask me to repeat it aloud and wait.",
     "Listen to my repetition. If you hear a pronunciation mistake, model the tricky sound or stress, ask me to try again, and wait. Resume the conversation only after this practice. If you cannot hear me, say so instead of guessing.",
     "If my wording already sounds natural, continue the conversation without a correction.",
@@ -39,14 +46,22 @@ export default function VoicePractice({ phrase, lesson }: { phrase: Phrase; less
   ];
   const prompt = [
     ...instructions,
+    targets,
     includeNotes && history ? reviewPrompt(history) : "",
   ].filter(Boolean).join("\n");
+
+  const lessonMessage = "Please read this lesson and start as Katie.\n" + link + "\n" + targets;
 
   async function copy(content: string) {
     try {
       await navigator.clipboard.writeText(content);
       setStatus(content === link ? "Category link copied." : "Copied. Paste the prompt into ChatGPT.");
     } catch {
+      if (content === lessonMessage) {
+        setStatus("Copy the full prompt below to include the words.");
+        input.current?.select();
+        return;
+      }
       if (content === link) {
         setStatus("Copy the category link manually from the link above.");
         return;
@@ -63,6 +78,7 @@ export default function VoicePractice({ phrase, lesson }: { phrase: Phrase; less
         aria-haspopup="dialog"
         onClick={() => {
           setStatus("");
+          setWords(previous => pickWords(pool, previous));
           dialog.current?.showModal();
         }}
       >
@@ -78,9 +94,21 @@ export default function VoicePractice({ phrase, lesson }: { phrase: Phrase; less
         </button>
         <h2 id="voice-title" className="text-xl font-bold">Practice with ChatGPT Voice</h2>
         <p className="my-4 text-sm">
-          {lesson && "Send the category link to ChatGPT and ask it to start the lesson as Katie. "}
-          Copy the full prompt to include your practice phrase and any selected notes. Select Voice in the same chat.
+          {lesson && "The category link alone does not include your word list. "}
+          Copy the full prompt to include your practice phrase, vocabulary and any selected notes. Select Voice in the same chat.
         </p>
+        {total > 0 && (
+          <div className="mb-4 rounded-xl bg-[#fcfbf6] p-3 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <strong>Oxford 3000 · {count} / {total} logged</strong>
+              <button className="rounded-lg px-2 py-1 text-brand" onClick={() => {
+                setWords(previous => pickWords(pool, previous));
+                setStatus("");
+              }}>New selection</button>
+            </div>
+            <p className="mt-2">{words.length ? words.join(", ") : "Choose a new selection to load words."}</p>
+          </div>
+        )}
         {lesson && (
           <div className="mb-4 flex flex-wrap items-center gap-3 text-sm text-brand">
             <a href={link} target="_blank" rel="noopener noreferrer" className="underline">
@@ -89,6 +117,11 @@ export default function VoicePractice({ phrase, lesson }: { phrase: Phrase; less
             <button className="rounded-full border px-4 py-2" onClick={() => copy(link)}>
               Copy category link
             </button>
+            {targets && (
+              <button className="rounded-full border px-4 py-2" onClick={() => copy(lessonMessage)}>
+                Copy lesson + words
+              </button>
+            )}
           </div>
         )}
         {history && history.length > 0 && (

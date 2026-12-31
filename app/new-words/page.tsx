@@ -1,3 +1,4 @@
+import VocabularyProgress from "../_components/vocabulary-progress";
 import { ReviewList } from "../_components/review-list";
 import { BookOpen } from "lucide-react";
 
@@ -15,6 +16,7 @@ export default function NewWords() {
       <h1 className="mb-8 flex items-center gap-3 font-serif text-3xl font-bold wide:text-4xl">
         <BookOpen className="text-brand" size={30} /> New Words
       </h1>
+      <VocabularyProgress />
       <ReviewList field="words" />
       <dl className="space-y-4">
         {words.map(([word, meaning, example]) => (
