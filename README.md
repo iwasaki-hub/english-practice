@@ -48,21 +48,21 @@ Send the link with “Please read this lesson and start the conversation as Kati
 > 5. Conversation Score: Give an informal score out of 100 and briefly explain it using clarity, accuracy, and fluency. If there is too little evidence, say so instead of guessing.
 > 6. Next Challenge: Give me one specific exercise based on this conversation.
 
-> After the six headings, include one JSON code block in the chat for my Learning Log. Do not read the JSON aloud. Use this exact structure: {"words":[],"mistakes":[],"expressions":[],"pronunciation":[],"score":null,"challenge":""}. Fill the arrays with short strings (up to 20 per array, 500 characters each), including meanings or corrections where appropriate. Use an integer score from 0 to 100 or null, and one short challenge. This summary may be public. Omit personal details. Do not claim to have saved it.
+> After the six headings, include one JSON code block in the chat for my Learning Log. Do not read the JSON aloud. Use this exact structure: {"words":[],"mistakes":[],"expressions":[],"pronunciation":[],"score":null,"challenge":""}. Fill the arrays with short strings (up to 20 per array, 500 characters each), including meanings or corrections where appropriate. Use an integer score from 0 to 100 or null, and one short challenge. Omit personal details. Do not claim to have saved it.
 
 ## Vocabulary practice
 
-With the local development server, open **Practice with ChatGPT Voice** and select **Copy prompt** or **Copy lesson + words**. Each opening draws a new shortlist from the supplied Oxford 3000 PDF. Use **New Words** to check how many distinct headwords appear in saved summaries. A plain category link provides rotation instructions without the local list or progress.
+After signing in to an account with a word bank, open **Practice with ChatGPT Voice** and select **Copy prompt** or **Copy lesson + words**. Each opening draws a new shortlist from the supplied Oxford 3000 PDF. Use **New Words** to check how many distinct headwords appear in saved summaries. A plain category link provides rotation instructions without your list or progress.
 
 To rebuild the private word bank, install PyMuPDF and run `python scripts/import-vocabulary.py /path/to/3000.pdf`. The PDF and extracted bank stay outside Git. Different senses and parts of speech are grouped by spelling. The supplied edition yields 2,978 distinct entries.
 
 ## Learning Log
 
-After “Let’s wrap up”, paste the JSON block from the chat into **Learning Log** and select **Save & publish to GitHub**. If Voice omits the block, ask for it in text. New Words and Common Mistakes show saved entries automatically. To practice past corrections, check the option to include review notes before copying the next prompt. Review the text before sending it to ChatGPT.
+After wrapping up, paste Katie's JSON into **Learning Log** and select **Save to my account**. Sign in with the same account on each device. Sessions and bookmarks refresh when the window regains focus and every minute while visible. Check **Connection** to refresh manually. New Words, Common Mistakes and Daily Progress use your saved sessions.
 
-Summaries and timestamps are public in [learning-log/sessions.json](learning-log/sessions.json) on main. Remove sensitive details before publishing. Each save creates a GitHub commit and keeps a browser copy. Older browser entries stay local until you publish them individually. Open Learning Log to refresh from GitHub.
+Guest records stay in this browser. After signing in, select **Review records saved on this device** to import individual sessions and bookmarks. The original browser copies remain. Historical GitHub summaries remain public. New saves go to your private Supabase account when signed in.
 
-Publishing is available on the owner's local development server. Sign in with GitHub CLI using `gh auth login`, set `PHRASE_GITHUB_SYNC=1` in the ignored `.env.local` file, then run `npm run dev -- --hostname 127.0.0.1`. Only enable this on a trusted computer. The server uses the signed-in account to update the fixed file in iwasaki-hub/english-practice. Production builds include the checked-out summaries and do not expose a GitHub writer. If publishing fails, retry the saved entry from Learning Log.
+For a fresh Supabase project, apply the SQL files in supabase/migrations in timestamp order and configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Vocabulary is account-specific and must be populated separately.
 
 In the app, choose **Practice with ChatGPT Voice** below a phrase to copy a prompt tailored to that phrase. It includes the repository URL and all the context needed to practice, even if ChatGPT cannot access GitHub.
 

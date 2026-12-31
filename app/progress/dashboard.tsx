@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { chartDays, dailyHistory, dayKey, percent, type Day } from "../_lib/progress";
 import { useVocabulary } from "../_lib/use-vocabulary";
-import { syncSessions } from "../_lib/sessions";
+
 
 function dateLabel(key: string, long = false) {
   return new Date(key).toLocaleDateString("en-US", {
@@ -122,26 +122,23 @@ function DailyRecord({ day, total }: { day: Day; total: number }) {
 }
 
 export default function Dashboard() {
-  const { history, bank, count, total } = useVocabulary();
+  const { history, bank, count, total, ready, failed } = useVocabulary();
   const [today, setToday] = useState("");
-  const [offline, setOffline] = useState(false);
+
   useEffect(() => {
     const update = () => setToday(dayKey(new Date()));
     update();
     const timer = setInterval(update, 60000);
-    if (process.env.NODE_ENV === "development") {
-      syncSessions().catch(() => setOffline(true));
-    }
     return () => clearInterval(timer);
   }, []);
 
-  if (!today) return <p>Loading your progress…</p>;
-  if (!history) return <p>Could not read your saved sessions.</p>;
+  if (!today || (!ready && !failed)) return <p>Loading your progress…</p>;
+  if (!ready) return <p>Could not load your sessions. Check Connection Status and retry.</p>;
   const days = dailyHistory(history, bank);
 
   return (
     <>
-      {offline && <p role="status" className="mb-4 text-sm">GitHub is unavailable. Showing saved data.</p>}
+      {failed && <p role="status" className="mb-4 text-sm">Sync interrupted. Showing the last available records.</p>}
       {total ? (
         <div className="grid gap-5 wide:grid-cols-[minmax(220px,29%)_1fr]">
           <section className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 rounded-3xl bg-[#e4efdf] p-4 wide:flex wide:flex-col wide:justify-center wide:gap-3 wide:p-5">
@@ -158,7 +155,7 @@ export default function Dashboard() {
           </section>
           <Trend days={days} today={today} total={total} />
         </div>
-      ) : <p className="rounded-xl bg-[#e4efdf] p-4">Coverage requires the local Oxford 3000 word list. <Link className="underline" href="https://github.com/iwasaki-hub/english-practice#vocabulary-practice">Setup instructions</Link></p>}
+      ) : <p className="rounded-xl bg-[#e4efdf] p-4">No word list is available. Sign in to the account that owns your Oxford 3000 list.</p>}
       <div className="mt-9 mb-3 flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-serif text-2xl font-bold">Study days ({days.length})</h2>
         <Link href="/learning-log" className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-[#144c3a]">Open Learning Log</Link>

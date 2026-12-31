@@ -1,57 +1,13 @@
-"use client";
-
-import { useSyncExternalStore } from "react";
-
-import { decode, mergeSessions, parseSummary, type Session } from "./session-model";
-import published from "../../learning-log/sessions.json";
-
-const initial = decode(JSON.stringify(published));
-const key = "phrase.sessions.v1";
-const eventName = "phrase:sessions";
-
-function read() {
-  try { return localStorage.getItem(key) ?? "[]"; }
-  catch { return ""; }
-}
-
-function subscribe(update: () => void) {
-  window.addEventListener("storage", update);
-  window.addEventListener(eventName, update);
-  return () => {
-    window.removeEventListener("storage", update);
-    window.removeEventListener(eventName, update);
-  };
-}
+import { useLearning } from "./learning";
+import { parseSummary, type Session } from "./session-model";
 
 export function useSessions() {
-  const raw = useSyncExternalStore(subscribe, read, () => "[]");
-  try { return mergeSessions(decode(raw), initial); }
-  catch { return null; }
+  return useLearning().sessions;
 }
 
-function cache(entries: Session[]) {
-  localStorage.setItem(key, JSON.stringify(mergeSessions(entries, decode(read()))));
-  window.dispatchEvent(new Event(eventName));
-}
-
-export function saveSession(text: string) {
+export function parseSession(text: string): Session {
   const summary = parseSummary(JSON.parse(text.trim().replace(/^```(?:json)?\s*/i, "").replace(/```$/, "")));
-  const entry = { ...summary, savedAt: new Date().toISOString() };
-  cache([entry]);
-  return entry;
-}
-
-export async function syncSessions(entry?: Session) {
-  const response = await fetch("/api/learning-log", {
-    method: entry ? "POST" : "GET",
-    headers: { "Content-Type": "application/json", "X-Phrase-Sync": "1" },
-    body: entry ? JSON.stringify(entry) : undefined,
-    cache: "no-store",
-  });
-  if (!response.ok) throw new Error("GitHub sync unavailable");
-  const sessions = decode(await response.text());
-  cache(sessions);
-  return sessions;
+  return { ...summary, savedAt: new Date().toISOString() };
 }
 export function reviewPrompt(history: Session[]) {
   if (!history.length) return "";

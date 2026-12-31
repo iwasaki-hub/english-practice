@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Bookmark, Sun, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { toggleBookmark, useBookmarks } from "../_lib/bookmarks";
+import { useLearning } from "../_lib/learning";
 import { phrasePath, phrasesFor, type Phrase } from "../_lib/phrases";
 import VoicePractice from "./voice-practice";
 import { useRouter } from "next/navigation";
@@ -49,15 +49,20 @@ export default function Practice({ phrase, lesson }: Props & { lesson?: string }
 
 function PhraseCard({ phrase }: Props) {
   useEffect(() => () => window.speechSynthesis?.cancel(), []);
-  const active = useBookmarks().some(item => item.id === phrase.id);
+  const { bookmarks, bookmark, ready } = useLearning();
+  const active = bookmarks.includes(phrase.id);
+  const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
 
-  function toggle() {
+  async function toggle() {
+    setPending(true);
     try {
-      toggleBookmark(phrase.id);
+      await bookmark(phrase.id, !active);
       setError("");
     } catch {
-      setError("Unable to save phrases in this browser.");
+      setError("Unable to update your saved phrases. Please retry.");
+    } finally {
+      setPending(false);
     }
   }
 
@@ -77,7 +82,7 @@ function PhraseCard({ phrase }: Props) {
 
   return (
     <article className="relative rounded-3xl bg-[#e4efdf] bg-[url(/break.svg)] bg-size-[auto_clamp(64px,calc(45svh_-_163px),190px)] bg-position-[center_bottom_12px] bg-no-repeat px-4 pt-4 pb-[calc(clamp(64px,calc(45svh_-_163px),190px)+20px)] text-center wide:rounded-[34px] wide:bg-size-[38%] wide:bg-position-[right_8%_center] wide:px-[7.5%] wide:py-[clamp(44px,7vh,84px)] wide:text-left">
-      <button className="circle-button absolute top-4 right-3 size-11 text-[#28664f] wide:top-[26px] wide:right-[26px] wide:size-12" aria-label="Save phrase" aria-pressed={active} onClick={toggle}>
+      <button className="circle-button absolute top-4 right-3 size-11 text-[#28664f] wide:top-[26px] wide:right-[26px] wide:size-12" aria-label="Save phrase" disabled={pending || !ready} aria-pressed={active} onClick={toggle}>
         <Bookmark size={22} fill={active ? "currentColor" : "none"} />
       </button>
       <h1 className="flex min-h-11 items-center justify-start gap-2 pr-10 text-sm font-bold tracking-wide text-[#39725a] wide:min-h-0 wide:pr-0 wide:text-base"><Sun />{phrase.situation} English</h1>
