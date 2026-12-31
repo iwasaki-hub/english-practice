@@ -1,1 +1,27 @@
-[]
+[
+  {
+    "words": [
+      "party — in your party — a group of people — How many people are in your party?",
+      "dressing — Caesar dressing — a sauce for salad — With Caesar dressing, please.",
+      "order — ready to order — ask for food or drinks — I'm ready to order.",
+      "check — have the check — the restaurant bill — Could I have the check, please?",
+      "receipt — have a receipt — proof of payment — Could I have a receipt, please?"
+    ],
+    "mistakes": [
+      "We are four of us. → There are four of us.",
+      "I'm ready for the order. → I'm ready to order.",
+      "I would like have a salad. → I would like to have a salad.",
+      "Please check out. → Could I have the check, please?"
+    ],
+    "expressions": [
+      "I'll have the pasta, please.",
+      "Could I have a little more time?",
+      "That's all, thanks.",
+      "Could I have a receipt, please?"
+    ],
+    "pronunciation": [],
+    "score": 82,
+    "challenge": "Order a salad, carbonara, and coffee with milk in one complete sentence without looking at notes.",
+    "savedAt": "2026-12-31T06:34:04.325Z"
+  }
+]
