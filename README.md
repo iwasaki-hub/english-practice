@@ -34,13 +34,15 @@
 > 5. Conversation Score: Give an informal score out of 100 and briefly explain it using clarity, accuracy, and fluency. If there is too little evidence, say so instead of guessing.
 > 6. Next Challenge: Give me one specific exercise based on this conversation.
 
-> After the six headings, include one JSON code block in the chat for my local Learning Log. Do not read the JSON aloud. Use this exact structure: {"words":[],"mistakes":[],"expressions":[],"pronunciation":[],"score":null,"challenge":""}. Fill the arrays with short strings (up to 20 per array, 500 characters each), including meanings or corrections where appropriate. Use an integer score from 0 to 100 or null, and one short challenge. Omit personal details. Do not claim to have saved it.
+> After the six headings, include one JSON code block in the chat for my Learning Log. Do not read the JSON aloud. Use this exact structure: {"words":[],"mistakes":[],"expressions":[],"pronunciation":[],"score":null,"challenge":""}. Fill the arrays with short strings (up to 20 per array, 500 characters each), including meanings or corrections where appropriate. Use an integer score from 0 to 100 or null, and one short challenge. This summary may be public. Omit personal details. Do not claim to have saved it.
 
 ## Learning Log
 
-After “Let’s wrap up”, paste the JSON block from the chat into **Learning Log** and select **Save session**. If Voice omits the block, ask for it in text. New Words and Common Mistakes show saved entries automatically. To practice past corrections, check the option to include review notes before copying the next prompt. Review the text before sending it to ChatGPT.
+After “Let’s wrap up”, paste the JSON block from the chat into **Learning Log** and select **Save & publish to GitHub**. If Voice omits the block, ask for it in text. New Words and Common Mistakes show saved entries automatically. To practice past corrections, check the option to include review notes before copying the next prompt. Review the text before sending it to ChatGPT.
 
-History stays in this browser’s local storage. Clearing site data removes it. No records are sent to GitHub.
+Summaries and timestamps are public in [learning-log/sessions.json](learning-log/sessions.json) on main. Remove sensitive details before publishing. Each save creates a GitHub commit and keeps a browser copy. Older browser entries stay local until you publish them individually. Open Learning Log to refresh from GitHub.
+
+Publishing is available on the owner's local development server. Sign in with GitHub CLI using `gh auth login`, set `PHRASE_GITHUB_SYNC=1` in the ignored `.env.local` file, then run `npm run dev -- --hostname 127.0.0.1`. Only enable this on a trusted computer. The server uses the signed-in account to update the fixed file in iwasaki-hub/english-practice. Production builds include the checked-out summaries and do not expose a GitHub writer. If publishing fails, retry the saved entry from Learning Log.
 
 In the app, choose **Practice with ChatGPT Voice** below a phrase to copy a prompt tailored to that phrase. It includes the repository URL and all the context needed to practice, even if ChatGPT cannot access GitHub.
 

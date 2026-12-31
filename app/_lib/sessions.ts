@@ -2,54 +2,16 @@
 
 import { useSyncExternalStore } from "react";
 
+import { decode, mergeSessions, parseSummary, type Session } from "./session-model";
+import published from "../../learning-log/sessions.json";
+
+const initial = decode(JSON.stringify(published));
 const key = "phrase.sessions.v1";
 const eventName = "phrase:sessions";
-
-export type Summary = {
-  words: string[];
-  mistakes: string[];
-  expressions: string[];
-  pronunciation: string[];
-  score: number | null;
-  challenge: string;
-};
-
-type Session = Summary & { savedAt: string };
-
-function parseSummary(value: unknown): Summary {
-  if (!value || typeof value !== "object") throw new Error("Invalid summary");
-  const data = value as Record<string, unknown>;
-  function list(field: string): string[] {
-    const items = data[field];
-    if (!Array.isArray(items) || items.length > 20 ||
-        !items.every(item => typeof item === "string" && item.trim() && item.length <= 500)) {
-      throw new Error("Invalid " + field);
-    }
-    return items;
-  }
-  const { score, challenge } = data;
-  if (score !== null && (typeof score !== "number" || !Number.isInteger(score) || score < 0 || score > 100)) {
-    throw new Error("Invalid score");
-  }
-  if (typeof challenge !== "string" || challenge.length > 500) throw new Error("Invalid challenge");
-  return {
-    words: list("words"), mistakes: list("mistakes"), expressions: list("expressions"),
-    pronunciation: list("pronunciation"), score, challenge,
-  };
-}
 
 function read() {
   try { return localStorage.getItem(key) ?? "[]"; }
   catch { return ""; }
-}
-
-function decode(raw: string): Session[] {
-  const data: unknown = JSON.parse(raw);
-  if (!Array.isArray(data)) throw new Error("Invalid history");
-  return data.map(item => {
-    if (typeof item?.savedAt !== "string") throw new Error("Invalid date");
-    return { ...parseSummary(item), savedAt: item.savedAt };
-  });
 }
 
 function subscribe(update: () => void) {
@@ -63,18 +25,34 @@ function subscribe(update: () => void) {
 
 export function useSessions() {
   const raw = useSyncExternalStore(subscribe, read, () => "[]");
-  try { return decode(raw); }
+  try { return mergeSessions(decode(raw), initial); }
   catch { return null; }
+}
+
+function cache(entries: Session[]) {
+  localStorage.setItem(key, JSON.stringify(mergeSessions(entries, decode(read()))));
+  window.dispatchEvent(new Event(eventName));
 }
 
 export function saveSession(text: string) {
   const summary = parseSummary(JSON.parse(text.trim().replace(/^```(?:json)?\s*/i, "").replace(/```$/, "")));
-  const history = decode(read());
   const entry = { ...summary, savedAt: new Date().toISOString() };
-  localStorage.setItem(key, JSON.stringify([entry, ...history]));
-  window.dispatchEvent(new Event(eventName));
+  cache([entry]);
+  return entry;
 }
 
+export async function syncSessions(entry?: Session) {
+  const response = await fetch("/api/learning-log", {
+    method: entry ? "POST" : "GET",
+    headers: { "Content-Type": "application/json", "X-Phrase-Sync": "1" },
+    body: entry ? JSON.stringify(entry) : undefined,
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("GitHub sync unavailable");
+  const sessions = decode(await response.text());
+  cache(sessions);
+  return sessions;
+}
 export function reviewPrompt(history: Session[]) {
   if (!history.length) return "";
   const earlier = history.slice(1);

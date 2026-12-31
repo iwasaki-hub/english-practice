@@ -31,7 +31,7 @@ export default function VoicePractice({ phrase }: { phrase: Phrase }) {
     "4. Pronunciation: Highlight sounds or stress to practice only if you heard my voice. Otherwise say you couldn’t assess pronunciation.",
     "5. Conversation Score: Give an informal score out of 100 and briefly explain it using clarity, accuracy, and fluency. If there is too little evidence, say so instead of guessing.",
     "6. Next Challenge: Give me one specific exercise based on this conversation.",
-    "After the six headings, include one JSON code block in the chat for my local Learning Log. Do not read the JSON aloud. Use this exact structure: {\"words\":[],\"mistakes\":[],\"expressions\":[],\"pronunciation\":[],\"score\":null,\"challenge\":\"\"}. Fill the arrays with short strings (up to 20 per array, 500 characters each), including meanings or corrections where appropriate. Use an integer score from 0 to 100 or null, and one short challenge. Omit personal details. Do not claim to have saved it.",
+    "After the six headings, include one JSON code block in the chat for my Learning Log. Do not read the JSON aloud. Use this exact structure: {\"words\":[],\"mistakes\":[],\"expressions\":[],\"pronunciation\":[],\"score\":null,\"challenge\":\"\"}. Fill the arrays with short strings (up to 20 per array, 500 characters each), including meanings or corrections where appropriate. Use an integer score from 0 to 100 or null, and one short challenge. This summary may be public. Omit personal details. Do not claim to have saved it.",
     includeNotes && history ? reviewPrompt(history) : "",
   ].filter(Boolean).join("\n");
 
