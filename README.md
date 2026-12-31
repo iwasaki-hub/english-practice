@@ -1,5 +1,7 @@
 # Phrase — English Practice
 
+[Open Phrase on Vercel](https://english-practice-lemon.vercel.app/) · [Daily Progress](https://english-practice-lemon.vercel.app/progress) · [Learning Log](https://english-practice-lemon.vercel.app/learning-log)
+
 ## Practice with ChatGPT Voice
 
 ### Start with a category
