@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, BookOpen, ChartNoAxesCombined, NotebookPen, SpellCheck, Coffee, Plane, Sunrise, Utensils, ChevronDown, Menu, MessagesSquare, X } from "lucide-react";
+import { Activity, BookOpen, ChartNoAxesCombined, NotebookPen, SpellCheck, Coffee, Plane, Sunrise, Utensils, ChevronDown, Menu, MessagesSquare, X, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 import { situationPath, situations } from "../_lib/phrases";
@@ -40,6 +40,12 @@ export function StudyMenu({ onSelect }: { onSelect?: () => void }) {
   return (
     <nav aria-label="Study menu" className="flex min-h-0 flex-1 flex-col">
       <div className="min-h-0 flex-1 divide-y divide-[#dde4d9] overflow-y-auto overscroll-contain lg:min-h-auto lg:overflow-visible">
+        <div className="pb-2">
+          <Link href="/dashboard" onNavigate={onSelect} aria-current={section === "dashboard" ? "page" : undefined}
+            className="flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-bold text-brand hover:bg-black/5 aria-[current=page]:bg-[#e4efdf]">
+            <LayoutDashboard size={19} /> Dashboard
+          </Link>
+        </div>
         <Section title="Situations" icon={<MessagesSquare size={19} />} expanded>
           <ul className="space-y-1 py-1">
             {situations.map(name => {
