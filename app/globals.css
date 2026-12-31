@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #20684e;
+  --font-sans: Arial, "Yu Gothic", sans-serif;
+  --font-serif: Georgia, serif;
+  --breakpoint-wide: 741px;
+}
+
+@layer base {
+  body {
+    @apply bg-[#fcfbf6] text-[#183e34] font-sans;
+  }
+
+  button {
+    @apply flex cursor-pointer items-center justify-center gap-[9px] font-semibold transition-colors hover:bg-black/5;
+  }
+}
+
+@layer components {
+  .circle-button {
+    @apply size-12 rounded-full border border-[#dde4d9] bg-white text-2xl font-normal hover:bg-[#d6e7d2];
+  }
+}
