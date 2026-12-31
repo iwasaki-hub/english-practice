@@ -2,6 +2,14 @@
 
 ## Practice with ChatGPT Voice
 
+### Start with a category
+
+[Everyday](https://raw.githubusercontent.com/iwasaki-hub/english-practice/main/prompts/everyday.md) · [Airport](https://raw.githubusercontent.com/iwasaki-hub/english-practice/main/prompts/airport.md) · [Restaurant](https://raw.githubusercontent.com/iwasaki-hub/english-practice/main/prompts/restaurant.md) · [Morning](https://raw.githubusercontent.com/iwasaki-hub/english-practice/main/prompts/morning.md)
+
+Send the link with “Please read this lesson and start the conversation as Katie.” After a brief warm-up, Katie moves directly into the selected scene. Select Voice in the same chat. If ChatGPT cannot open the link, paste the file contents or use **Copy prompt** in the app. Links do not include personal review notes.
+
+### Choose a category after chatting
+
 [Open ChatGPT](https://chatgpt.com/) and send the message below. Select the Voice icon in the same chat to speak. Sharing a repository URL alone does not activate the microphone.
 
 > https://github.com/iwasaki-hub/english-practice

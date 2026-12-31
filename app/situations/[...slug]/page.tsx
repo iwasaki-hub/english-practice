@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { notFound } from "next/navigation";
 import Practice from "../../_components/practice";
 import { phrases, situations } from "../../_lib/phrases";
@@ -27,6 +29,14 @@ export async function generateMetadata({ params }: Props) {
   return { title: phrase.situation + " English | Phrase" };
 }
 
+async function readLesson(filename: string) {
+  "use cache";
+  return readFile(join(process.cwd(), "prompts", filename), "utf8");
+}
+
 export default async function SituationPage({ params }: Props) {
-  return <Practice phrase={await getPhrase(params)} />;
+  const phrase = await getPhrase(params);
+  const filename = phrase.situation.toLowerCase() + ".md";
+  const lesson = await readLesson(filename);
+  return <Practice phrase={phrase} lesson={lesson} />;
 }

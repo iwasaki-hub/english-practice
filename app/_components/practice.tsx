@@ -9,12 +9,12 @@ import { useRouter } from "next/navigation";
 
 type Props = { phrase: Phrase };
 
-export default function Practice({ phrase }: Props) {
+export default function Practice({ phrase, lesson }: Props & { lesson?: string }) {
   return (
     <main className="mx-auto my-[22px] w-[92%] max-w-[960px] wide:my-[clamp(45px,10vh,125px)]">
       <PhraseCard key={phrase.id} phrase={phrase} />
       <PhraseNavigation phrase={phrase} />
-      <VoicePractice phrase={phrase} />
+      <VoicePractice phrase={phrase} lesson={lesson} />
     </main>
   );
 }

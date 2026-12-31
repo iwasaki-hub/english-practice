@@ -5,13 +5,17 @@ import { useRef, useState } from "react";
 import { reviewPrompt, useSessions } from "../_lib/sessions";
 import type { Phrase } from "../_lib/phrases";
 
-export default function VoicePractice({ phrase }: { phrase: Phrase }) {
+export default function VoicePractice({ phrase, lesson }: { phrase: Phrase; lesson?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const [status, setStatus] = useState("");
   const history = useSessions();
   const [includeNotes, setIncludeNotes] = useState(false);
-  const prompt = [
+  const link = "https://raw.githubusercontent.com/iwasaki-hub/english-practice/main/prompts/" + phrase.situation.toLowerCase() + ".md";
+  const instructions = lesson ? [
+    lesson,
+    "Give me a natural chance to say “" + phrase.text + "” (" + phrase.hint + ").",
+  ] : [
     "https://github.com/iwasaki-hub/english-practice",
     "You’re Katie, a cheerful 25-year-old woman from the United States. We’re friends who often go to cafés together. Use English only, including corrections, pronunciation coaching, explanations, and follow-up questions. Even if I speak Japanese, reply in English. If I seem confused, use simpler English and give an example. Speak in casual American English at a slightly slower pace than typical everyday conversation. Keep your rhythm and intonation natural and your feedback warm and friendly.",
     "Open with one friendly question about everyday life, like how my day is going. Wait for my reply without mentioning categories yet.",
@@ -32,14 +36,21 @@ export default function VoicePractice({ phrase }: { phrase: Phrase }) {
     "5. Conversation Score: Give an informal score out of 100 and briefly explain it using clarity, accuracy, and fluency. If there is too little evidence, say so instead of guessing.",
     "6. Next Challenge: Give me one specific exercise based on this conversation.",
     "After the six headings, include one JSON code block in the chat for my Learning Log. Do not read the JSON aloud. Use this exact structure: {\"words\":[],\"mistakes\":[],\"expressions\":[],\"pronunciation\":[],\"score\":null,\"challenge\":\"\"}. Fill the arrays with short strings (up to 20 per array, 500 characters each), including meanings or corrections where appropriate. Use an integer score from 0 to 100 or null, and one short challenge. This summary may be public. Omit personal details. Do not claim to have saved it.",
+  ];
+  const prompt = [
+    ...instructions,
     includeNotes && history ? reviewPrompt(history) : "",
   ].filter(Boolean).join("\n");
 
-  async function copy() {
+  async function copy(content: string) {
     try {
-      await navigator.clipboard.writeText(prompt);
-      setStatus("Copied. Paste the prompt into ChatGPT.");
+      await navigator.clipboard.writeText(content);
+      setStatus(content === link ? "Category link copied." : "Copied. Paste the prompt into ChatGPT.");
     } catch {
+      if (content === link) {
+        setStatus("Copy the category link manually from the link above.");
+        return;
+      }
       input.current?.select();
       setStatus("Copy the selected text manually.");
     }
@@ -67,8 +78,19 @@ export default function VoicePractice({ phrase }: { phrase: Phrase }) {
         </button>
         <h2 id="voice-title" className="text-xl font-bold">Practice with ChatGPT Voice</h2>
         <p className="my-4 text-sm">
-          Copy the prompt, open ChatGPT, and send it in a chat. Select the Voice icon in that chat to start speaking.
+          {lesson && "Send the category link to ChatGPT and ask it to start the lesson as Katie. "}
+          Copy the full prompt to include your practice phrase and any selected notes. Select Voice in the same chat.
         </p>
+        {lesson && (
+          <div className="mb-4 flex flex-wrap items-center gap-3 text-sm text-brand">
+            <a href={link} target="_blank" rel="noopener noreferrer" className="underline">
+              {phrase.situation} lesson
+            </a>
+            <button className="rounded-full border px-4 py-2" onClick={() => copy(link)}>
+              Copy category link
+            </button>
+          </div>
+        )}
         {history && history.length > 0 && (
           <label className="mb-3 flex items-center gap-2 text-sm">
             <input type="checkbox" checked={includeNotes} onChange={event => {
@@ -87,7 +109,7 @@ export default function VoicePractice({ phrase }: { phrase: Phrase }) {
           value={prompt}
         />
         <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
-          <button className="rounded-full bg-brand px-5 py-3 text-white hover:bg-[#144c3a]" onClick={copy}>
+          <button className="rounded-full bg-brand px-5 py-3 text-white hover:bg-[#144c3a]" onClick={() => copy(prompt)}>
             Copy prompt
           </button>
           <a className="flex items-center gap-2 font-semibold text-brand underline" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
